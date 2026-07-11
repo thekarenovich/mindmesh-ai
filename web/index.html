@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080b14" />
+  <meta name="description" content="MindMesh AI — a local-first AI knowledge operating system." />
+  <title>MindMesh AI 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">M</span><span>MindMesh <b>AI</b><small>2.0</small></span></a>
+    <div class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search everything or press ⌘K" /></div>
+    <nav class="top-actions">
+      <span id="modeBadge" class="badge">Detecting mode…</span>
+      <button id="commandBtn" class="ghost-btn">⌘K</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+      <button id="exportBtn" class="ghost-btn">Export</button>
+      <label class="ghost-btn file-label">Import<input id="importInput" type="file" accept="application/json" hidden /></label>
+    </nav>
+  </header>
+
+  <div class="app-shell">
+    <aside class="rail glass">
+      <button class="nav-item active" data-view="notes"><span>◫</span><em>Notes</em></button>
+      <button class="nav-item" data-view="copilot"><span>✦</span><em>Copilot</em></button>
+      <button class="nav-item" data-view="graph"><span>◎</span><em>Graph</em></button>
+      <button class="nav-item" data-view="tasks"><span>✓</span><em>Tasks</em></button>
+      <button class="nav-item" data-view="studio"><span>◈</span><em>Studio</em></button>
+      <button class="nav-item" data-view="insights"><span>▥</span><em>Insights</em></button>
+      <div class="rail-spacer"></div>
+      <button id="seedBtn" class="nav-item"><span>⚡</span><em>Portfolio dataset</em></button>
+    </aside>
+
+    <main class="main-stage">
+      <section id="view-notes" class="view active">
+        <aside class="notes-sidebar glass">
+          <div class="side-actions"><button id="newNoteBtn" class="primary-btn">＋ New note</button><button id="newCollectionBtn" class="square-btn">＋</button></div>
+          <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="favorites">Starred</button><button class="filter" data-filter="archived">Archive</button></div>
+          <div class="side-heading"><span>Knowledge</span><span id="noteCount">0</span></div>
+          <div id="noteList" class="note-list"></div>
+        </aside>
+
+        <section class="workspace glass">
+          <div id="emptyState" class="empty-state">
+            <div class="orb">✦</div><h1>Your second brain, upgraded with local AI.</h1>
+            <p>Capture ideas, discover hidden connections, chat with your knowledge and turn notes into action.</p>
+            <div class="empty-actions"><button id="emptyNewBtn" class="primary-btn">Create a note</button><button id="loadDemoBtn" class="ghost-btn">Load demo workspace</button></div>
+          </div>
+
+          <div id="editor" class="editor hidden">
+            <div class="editor-toolbar">
+              <div class="breadcrumbs"><span>Knowledge</span><b>›</b><span id="crumbTitle">Untitled</span></div>
+              <div class="editor-actions"><span id="saveState">Saved</span><button id="favoriteBtn" class="icon-btn">☆</button><button id="archiveBtn" class="ghost-btn">Archive</button><button id="deleteBtn" class="danger-btn">Delete</button></div>
+            </div>
+            <input id="titleInput" class="title-input" placeholder="Untitled idea" maxlength="120" />
+            <div class="property-grid">
+              <label>Status<select id="statusInput"><option>Idea</option><option>Research</option><option>In progress</option><option>Done</option></select></label>
+              <label>Collection<input id="collectionInput" placeholder="General" /></label>
+              <label>Source<input id="sourceInput" placeholder="Book, meeting, URL…" /></label>
+            </div>
+            <textarea id="contentInput" placeholder="Write or paste anything here… Markdown is welcome."></textarea>
+            <div class="meta-row"><div id="tags" class="tags"></div><div><span id="wordCount">0 words</span><span class="dot">•</span><span id="readTime">0 min read</span><span class="dot">•</span><span id="versionCount">1 version</span></div></div>
+
+            <div class="ai-grid">
+              <article class="panel"><div class="panel-title"><span><i>✦</i> AI analysis</span><button id="analyzeBtn" class="mini-btn">Analyze</button></div><div id="analysisOutput" class="panel-body muted">Generate a summary, action items, questions and readability score.</div></article>
+              <article class="panel"><div class="panel-title"><span><i>◎</i> Related ideas</span><span id="aiStatus" class="status-dot">AI idle</span></div><div id="relatedOutput" class="panel-body muted">Save at least two notes to reveal semantic connections.</div></article>
+            </div>
+            <article class="panel history-panel"><div class="panel-title"><span>↺ Version history</span><button id="snapshotBtn" class="mini-btn">Create snapshot</button></div><div id="historyOutput" class="panel-body muted">No manual snapshots yet.</div></article>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-copilot" class="view"><div class="page glass">
+        <div class="page-head"><div><span class="eyebrow">RAG WORKSPACE</span><h1>AI Copilot</h1><p>Ask questions across your entire local knowledge base.</p></div><button id="clearChatBtn" class="ghost-btn">Clear chat</button></div>
+        <div class="copilot-layout"><div id="chatMessages" class="chat-messages"></div><aside class="context-panel"><h3>Context scope</h3><label><input id="allNotesContext" type="checkbox" checked /> All active notes</label><div id="contextStats"></div><h3>Starter prompts</h3><button class="prompt-chip">What are my most important open questions?</button><button class="prompt-chip">Find contradictions in my notes</button><button class="prompt-chip">Create a weekly action plan</button></aside></div>
+        <form id="chatForm" class="chat-box"><textarea id="chatInput" placeholder="Ask your knowledge base…"></textarea><button class="primary-btn">Send</button></form>
+      </div></section>
+
+      <section id="view-graph" class="view"><div class="page glass"><div class="page-head"><div><span class="eyebrow">SEMANTIC MAP</span><h1>Knowledge Graph</h1><p>Explore clusters and relationships between ideas.</p></div><div><button id="buildGraphBtn" class="primary-btn">Build AI graph</button></div></div><div class="graph-wrap"><canvas id="graphCanvas"></canvas><div id="graphLegend" class="graph-legend"></div></div></div></section>
+
+      <section id="view-tasks" class="view"><div class="page glass"><div class="page-head"><div><span class="eyebrow">EXECUTION</span><h1>Knowledge-to-Action Board</h1><p>Turn ideas and AI-extracted actions into trackable work.</p></div><button id="newTaskBtn" class="primary-btn">＋ New task</button></div><div id="kanban" class="kanban"></div></div></section>
+
+      <section id="view-studio" class="view"><div class="page glass"><div class="page-head"><div><span class="eyebrow">AI TOOLKIT</span><h1>Research Studio</h1><p>Transform raw text into useful knowledge artifacts.</p></div></div><div class="studio-grid"><div class="studio-input"><textarea id="studioInput" placeholder="Paste an article, meeting transcript, research fragment or product idea…"></textarea><div class="studio-actions"><button class="tool-btn" data-tool="summary">Summary</button><button class="tool-btn" data-tool="brief">Executive brief</button><button class="tool-btn" data-tool="questions">Questions</button><button class="tool-btn" data-tool="flashcards">Flashcards</button><button class="tool-btn" data-tool="tasks">Action items</button></div></div><div id="studioOutput" class="studio-output muted">Choose a transformation tool.</div></div></div></section>
+
+      <section id="view-insights" class="view"><div class="page glass"><div class="page-head"><div><span class="eyebrow">KNOWLEDGE ANALYTICS</span><h1>Insights</h1><p>Measure growth, quality, topics and activity.</p></div></div><div class="metric-grid"><div class="metric"><span>Notes</span><strong id="statNotes">0</strong><small>Total knowledge objects</small></div><div class="metric"><span>Words</span><strong id="statWords">0</strong><small>Captured knowledge</small></div><div class="metric"><span>Tasks</span><strong id="statTasks">0</strong><small>Open actions</small></div><div class="metric"><span>Connections</span><strong id="statLinks">0</strong><small>Semantic relationships</small></div></div><div class="insight-grid"><article class="panel"><div class="panel-title">Activity over 14 days</div><div class="chart-box"><canvas id="activityChart"></canvas></div></article><article class="panel"><div class="panel-title">Top topics</div><div id="topicCloud" class="topic-cloud panel-body"></div></article><article class="panel"><div class="panel-title">Workspace health</div><div id="healthOutput" class="panel-body"></div></article><article class="panel"><div class="panel-title">Collections</div><div id="collectionOutput" class="panel-body"></div></article></div></div></section>
+    </main>
+  </div>
+
+  <div id="commandPalette" class="modal hidden"><div class="command-card"><input id="commandInput" placeholder="Type a command…" /><div id="commandResults"></div></div></div>
+  <div id="taskModal" class="modal hidden"><form id="taskForm" class="modal-card"><h2>Create task</h2><input id="taskTitleInput" placeholder="Task title" required /><select id="taskStatusInput"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select><input id="taskDueInput" type="date" /><div class="modal-actions"><button type="button" id="cancelTaskBtn" class="ghost-btn">Cancel</button><button class="primary-btn">Create</button></div></form></div>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
